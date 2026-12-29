@@ -3,9 +3,10 @@ packages:
   - 'packages/*'
 
 # Security floors for transitive packages. Not forced, because the fixed majors break their callers:
-# cron-parser 5 (bullmq 5), stream-json 3 and decode-uri-component 0.5 (minio 8, CommonJS).
+# cron-parser 5 (bullmq 5) and stream-json 3 (minio 8).
 overrides:
   'cross-spawn@^7': 7.1.1
+  'decode-uri-component@^0.2': 0.5.1
   'fast-xml-parser@^5': 5.12.2
   'glob@^11': 14.0.9
   'semver@^6': 6.3.2
@@ -13,3 +14,7 @@ overrides:
   'serialize-javascript@^7': 7.1.7
   'terser@^5': 5.51.4
   'vite@^6': 6.4.6
+
+# query-string 7 (minio 8) loads decode-uri-component with require(); 0.5 is ESM with a default export.
+patchedDependencies:
+  query-string@7.1.3: patches/query-string@7.1.3.patch

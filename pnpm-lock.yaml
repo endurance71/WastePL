@@ -6,6 +6,7 @@ settings:
 
 overrides:
   cross-spawn@^7: 7.1.1
+  decode-uri-component@^0.2: 0.5.1
   fast-xml-parser@^5: 5.12.2
   glob@^11: 14.0.9
   semver@^6: 6.3.2
@@ -13,6 +14,11 @@ overrides:
   serialize-javascript@^7: 7.1.7
   terser@^5: 5.51.4
   vite@^6: 6.4.6
+
+patchedDependencies:
+  query-string@7.1.3:
+    hash: 32fabd661c87a64d8e92d6fb323ef8ca9b61812de3a3cba21215ac3373e9b641
+    path: patches/query-string@7.1.3.patch
 
 importers:
 
@@ -1731,9 +1737,9 @@ packages:
       supports-color:
         optional: true
 
-  decode-uri-component@0.2.2:
-    resolution: {integrity: sha512-FqUYQ+8o158GyGTrMFJms9qh3CqTKvAqgqsTnkLI8sKu0028orqBhxNMFkFen0zGyg6epACD32pjVk58ngIErQ==}
-    engines: {node: '>=0.10'}
+  decode-uri-component@0.5.1:
+    resolution: {integrity: sha512-vWHQkXgg2cE3BB4rR0c+PYw9BCQzLoNIRMI7AunIkZst74tw/vpPp7VLoYtsR/cy1f55g3XDWUslfeCZjiZJyA==}
+    engines: {node: '>=14.16'}
 
   deepmerge@4.3.1:
     resolution: {integrity: sha512-3sUqbMEc77XqpdNO7FRyRog+eW3ph+GYCbj+rK+uYyRMuwsVy0rMiVtPn+QJlKFvWP/1PYpapqYn0Me2knFn+A==}
@@ -4505,7 +4511,7 @@ snapshots:
     dependencies:
       ms: 2.1.3
 
-  decode-uri-component@0.2.2: {}
+  decode-uri-component@0.5.1: {}
 
   deepmerge@4.3.1: {}
 
@@ -5161,7 +5167,7 @@ snapshots:
       ipaddr.js: 2.5.0
       lodash: 4.18.1
       mime-types: 2.1.35
-      query-string: 7.1.3
+      query-string: 7.1.3(patch_hash=32fabd661c87a64d8e92d6fb323ef8ca9b61812de3a3cba21215ac3373e9b641)
       stream-json: 1.9.1
       through2: 4.0.2
       xml2js: 0.6.2
@@ -5331,9 +5337,9 @@ snapshots:
 
   process-warning@5.1.0: {}
 
-  query-string@7.1.3:
+  query-string@7.1.3(patch_hash=32fabd661c87a64d8e92d6fb323ef8ca9b61812de3a3cba21215ac3373e9b641):
     dependencies:
-      decode-uri-component: 0.2.2
+      decode-uri-component: 0.5.1
       filter-obj: 1.1.0
       split-on-first: 1.1.0
       strict-uri-encode: 2.0.0

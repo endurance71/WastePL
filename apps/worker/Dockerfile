@@ -5,6 +5,7 @@ WORKDIR /app
 RUN corepack enable && corepack prepare pnpm@latest --activate
 
 COPY pnpm-lock.yaml pnpm-workspace.yaml package.json tsconfig.base.json ./
+COPY patches ./patches
 COPY packages/domain/package.json ./packages/domain/
 COPY apps/worker/package.json ./apps/worker/
 
@@ -23,6 +24,7 @@ ENV NODE_ENV=production
 RUN corepack enable && corepack prepare pnpm@latest --activate
 
 COPY pnpm-lock.yaml pnpm-workspace.yaml package.json tsconfig.base.json ./
+COPY patches ./patches
 COPY packages/domain/package.json ./packages/domain/
 COPY apps/worker/package.json ./apps/worker/
 
